@@ -1,4 +1,4 @@
-# 🛡️ The-PenTrix: 30 Days of Practical Pentesting
+# 🛡️ 30 Days of Practical Pentesting
 
 Welcome to  **The-PenTrix** , a transformative initiative founded by **Muhammad Izaz Haider** — Ethical Hacker, Educator, and Visionary — to empower learners through  **30 Days of Real-World, Hands-On Penetration Testing** .
 
