@@ -35,6 +35,8 @@ Pick a track. Go deep. Come back for the next one.
 <a href="tracks/free-certifications.md"><img src="https://img.shields.io/badge/Free_Certifications-FFD700?style=for-the-badge" /></a>
 <a href="tracks/hidden-gems.md"><img src="https://img.shields.io/badge/Hidden_Gems-FF1493?style=for-the-badge" /></a>
 <a href="tracks/tips-and-tricks.md"><img src="https://img.shields.io/badge/Tips_%26_Tricks-20B2AA?style=for-the-badge" /></a>
+<br/>
+<a href="tracks/free-course-hubs.md"><img src="https://img.shields.io/badge/Free_Course_%26_Resource_Hubs-00C2A8?style=for-the-badge" /></a>
 </p>
 
 ---
@@ -56,7 +58,7 @@ Pick a track. Go deep. Come back for the next one.
 
 PenTrix Academy is a hand-curated map of the internet's best **free** offensive-security resources — courses, labs, vulnerable VMs, tools, cheat sheets, creators, and genuinely obscure gems — organized by **domain**, not by day. Each track below is its own deep-dive file: read it top to bottom, work through its labs, and you'll come out the other side able to actually operate in that domain, not just recite its vocabulary.
 
-Every link in every track is free to access. Where something isn't fully free (a certification exam, a cloud bill), it's labeled honestly — this project would rather under-promise than send you somewhere that quietly starts charging.
+Every link in every track is free to access. Where something isn't fully free (a certification exam, a cloud bill), it's labeled honestly — this project would rather under-promise than send you somewhere that quietly starts charging. It also only links **legitimately** free material — no pirated paid-course redistribution, ever (see the [Free Course & Resource Hubs](tracks/free-course-hubs.md) track for why, and for the legal alternative).
 
 ## 🙋 Who This Is For
 
@@ -106,6 +108,7 @@ Before the tracks, two short written lessons to ground the vocabulary:
 | [🏆 Free Certifications](tracks/free-certifications.md) | What's *actually* free right now vs. "free to audit" | A financial-aid path that makes paid certs free |
 | [💎 Hidden Gems](tracks/hidden-gems.md) | A cross-domain list of the best resources nobody shares | pwn.college, ROP Emporium, Root-Me, and more |
 | [💡 Tips & Tricks](tracks/tips-and-tricks.md) | The habits that actually separate beginners from operators | — |
+| [📚 Free Course & Resource Hubs](tracks/free-course-hubs.md) | Where to find far more free material than this Academy alone | My own 173★ [Security-Books](https://github.com/mizazhaider-ceh/Security-Books) list |
 
 ---
 
