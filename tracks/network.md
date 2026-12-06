@@ -2,27 +2,70 @@
 
 [← Back to Academy home](../README.md)
 
-Scanning, traffic analysis, and the credential-relay attacks that turn "I'm on the network" into "I have a shell."
+Scanning, service enumeration, traffic analysis, and the credential-relay attacks that turn "I'm on the network" into "I have a shell."
 
-## 📚 Free Resources
+> ⚠️ Scan and attack only networks you own or are authorized to test. Scanning is noisy and, against systems you don't own, often illegal regardless of intent.
 
-| Resource | Why it matters |
-| --- | --- |
-| [Nmap official docs](https://nmap.org/book/man.html) | Free, authoritative — go past `-sV` and learn NSE scripting |
-| [Wireshark](https://www.wireshark.org/) | Free, the standard for traffic analysis — learn display filters properly |
-| [HackTricks — Pentesting Network](https://book.hacktricks.xyz/generic-methodologies-and-resources/pentesting-network) | Free, per-protocol/per-port enumeration cheat sheets |
-| [TryHackMe: Nmap room](https://tryhackme.com/room/furthernmap) | Free guided practice |
+## 🧠 The Mindset
+
+A network pentest is enumeration-driven: every open port is a service, every service is a potential door, and the version string on that service is what tells you whether the door is locked. You don't "hack the network" — you enumerate it exhaustively, then exploit the one service that's misconfigured or unpatched.
+
+## 🛰️ Scanning — Nmap Beyond `-sV`
+
+```bash
+# fast full-port sweep first, then deep-scan only what's open
+nmap -p- --min-rate 1000 -oG allports.txt 10.10.10.10
+nmap -sCV -p 22,80,445 -oN deep.txt 10.10.10.10   # -sC runs default NSE scripts, -V grabs versions
+
+# NSE is the part most beginners skip — e.g. enumerate SMB shares & vulns
+nmap --script "smb-enum-shares,smb-vuln-*" -p445 10.10.10.10
+```
+
+The two-stage pattern (fast all-ports → deep scan the open ones) is how you stay both thorough and fast. Reading NSE script output properly is where most of the real findings are.
+
+## 🔌 Per-Service Enumeration
+
+Every port has its own playbook. [HackTricks — Pentesting Network](https://book.hacktricks.xyz/generic-methodologies-and-resources/pentesting-network) has a page per port; the ones you'll hit constantly:
+
+| Port | Service | First move |
+| --- | --- | --- |
+| 445 | SMB | `netexec smb <ip>` — null-session enum, share listing |
+| 21 | FTP | Check for anonymous login |
+| 80/443 | HTTP(S) | Hand off to the [Web track](web-pentesting.md) |
+| 161 | SNMP | `snmpwalk` with `public` community string |
+| 3389 | RDP | Check for weak creds / BlueKeep-era patch level |
+
+## ⚡ The Attack Every Internal Engagement Uses
+
+```bash
+# 1. poison LLMNR/NBT-NS and capture a hash from a mistyped request
+responder -I eth0 -wd
+
+# 2. relay that captured hash live to a target that accepts it — shell without cracking
+impacket-ntlmrelayx -tf targets.txt -smb2support
+```
+
+Understand *why* this works, don't just run it: Windows hosts broadcast name-resolution requests when DNS fails; Responder answers "that's me," collects the authentication, and ntlmrelayx forwards it to a host where that account is valid. It's the single most reliable foothold technique on a corporate LAN — which is why it flows straight into the [Active Directory track](active-directory.md).
+
+## 📡 Traffic Analysis
+
+```bash
+# capture, then analyze — learn Wireshark display filters, they're the whole skill
+tcpdump -i eth0 -w capture.pcap
+```
+
+In Wireshark, master `http.request`, `tcp.port == 445`, and `Follow TCP Stream` first — those three cover most of what you'll need to pull credentials or understand a protocol from a capture.
 
 ## 🛠️ Tools
 
 | Tool | What it does |
 | --- | --- |
-| [Responder](https://github.com/lgandx/Responder) | Free — poisons LLMNR/NBT-NS/mDNS, captures hashes |
-| [Impacket](https://github.com/fortra/impacket) | Free — `ntlmrelayx.py` relays what Responder captures; `secretsdump.py`, `smbclient.py`, `psexec.py` |
-| [NetExec (formerly CrackMapExec)](https://github.com/Pennyw0rth/NetExec) | Free — SMB/WinRM/MSSQL enumeration and credential spraying at scale |
-| [SecLists](https://github.com/danielmiessler/SecLists) | Free — every wordlist a password attack needs |
-
-A classic chain worth understanding, not just running: **Responder** captures an NTLM hash → **ntlmrelayx.py** relays it live to a target that accepts it → you land a shell without ever cracking the hash.
+| [Nmap](https://nmap.org/book/man.html) | Scanning + the NSE script engine most people underuse |
+| [Wireshark](https://www.wireshark.org/) | Traffic analysis — learn display filters properly |
+| [Responder](https://github.com/lgandx/Responder) | Poisons LLMNR/NBT-NS/mDNS, captures hashes |
+| [Impacket](https://github.com/fortra/impacket) | `ntlmrelayx.py`, `secretsdump.py`, `psexec.py` |
+| [NetExec](https://github.com/Pennyw0rth/NetExec) | SMB/WinRM/MSSQL enum and credential spraying at scale |
+| [SecLists](https://github.com/danielmiessler/SecLists) | Every wordlist a password attack needs |
 
 ## 🧪 Labs
 
